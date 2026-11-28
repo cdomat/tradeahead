@@ -44,6 +44,8 @@ def fetch_live(start: str = "2021-01-01") -> pd.DataFrame:
     legs = legs.sort_index().ffill().dropna(how="any")
     legs.index = pd.to_datetime(legs.index).tz_localize(None).normalize()
     legs = legs[legs.index.day_of_week < 5]  # Yahoo sometimes adds a weekend row
+    if len(legs) < 250:  # a currency failed to download: fall back to the saved snapshot
+        raise RuntimeError("Yahoo Finance returned incomplete data")
     return _crosses(legs).round(4)
 
 
