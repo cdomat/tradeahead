@@ -24,15 +24,15 @@
   "tiers": {
     "Starter": {
       "price_month": 0,
-      "fx_margin": 0.01
+      "fx_margin": 0.008
     },
     "Growth": {
       "price_month": 49,
-      "fx_margin": 0.008
+      "fx_margin": 0.005
     },
     "Pro": {
       "price_month": 149,
-      "fx_margin": 0.006
+      "fx_margin": 0.003
     }
   },
   "buckets": [

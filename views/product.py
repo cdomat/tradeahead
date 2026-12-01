@@ -108,7 +108,7 @@ def _routing_demo(ref, wide) -> None:
                              key="rd_ticket")
     sc = market.scenario_from_history(wide["USD/NGN"], 15, rate_gap=0.16)
     ctx = routing.RouteContext(mid=sc.spot, slack_days=slack, daily_vol=float(np.sqrt(sc.total_var)),
-                               margin=0.008, late_cost_per_day=ref["markets"]["NG"]["late_cost_per_day"])
+                               margin=0.005, late_cost_per_day=ref["markets"]["NG"]["late_cost_per_day"])
     ranked = routing.score_dealers(ticket, ctx, ref["eri"], ref["dealers"], "NG", ref["buckets"])
     ui.subhead("Rank by quoted price → rank once delivery is counted")
     st.plotly_chart(charts.rank_slope(ranked), config=charts.CONFIG, theme=None, width="stretch")

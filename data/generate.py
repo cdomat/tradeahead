@@ -48,9 +48,9 @@ MARKETS = {
 }
 
 TIERS = {
-    "Starter": {"price_month": 0, "fx_margin": 0.010},
-    "Growth": {"price_month": 49, "fx_margin": 0.008},
-    "Pro": {"price_month": 149, "fx_margin": 0.006},
+    "Starter": {"price_month": 0, "fx_margin": 0.008},
+    "Growth": {"price_month": 49, "fx_margin": 0.005},
+    "Pro": {"price_month": 149, "fx_margin": 0.003},
 }
 
 # ---------------------------------------------------------------- Historical shocks

@@ -84,7 +84,7 @@ class RouteContext:
     slack_days: int              # days between expected settlement and the latest safe payment date
     daily_vol: float             # for the cost of re-buying after a failed delivery
     daily_drift: float = 0.0
-    margin: float = 0.008        # TradeAhead FX margin for the customer's tier
+    margin: float = 0.005        # TradeAhead FX margin for the customer's tier
     late_cost_per_day: float = 0.003
     fallback_bps: float = 150.0  # extra cost of re-buying a failed fill at short notice
 

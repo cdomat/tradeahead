@@ -19,7 +19,6 @@ EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 FEATURES = [
     ("Invoice upload and reading", "Starter"),
     ("Overview of what you owe in each currency", "Starter"),
-    ("Convert when you choose", "Starter"),
     ("Protection plan that keeps your cash buffer", "Growth"),
     ("Best route: dealers that deliver on time", "Growth"),
     ("Supplier paid when the goods ship", "Growth"),
@@ -28,6 +27,7 @@ FEATURES = [
     ("Monthly cost and savings reports", "Pro"),
     ("Access for your whole team", "Pro"),
 ]
+MONTHLY_LIMIT = {"Starter": 10_000}  # USD converted per month; plans not listed have no limit
 TAGLINES = {
     "Starter": "See what you owe and convert when you choose.",
     "Growth": "Protect every invoice without touching your cash buffer.",
@@ -58,23 +58,28 @@ def render() -> None:
                  [[f] + ["<span class='ta-check'>✓</span>" if names.index(n) >= names.index(tier)
                          else "<span class='ta-dash'>—</span>" for n in names]
                   for f, tier in FEATURES] +
-                 [["<b>Monthly price</b>"] + [("Free" if tiers[n]["price_month"] == 0 else f"${tiers[n]['price_month']}")
+                 [["<b>Monthly conversion limit</b>"] + [f"${MONTHLY_LIMIT[n]:,}" if n in MONTHLY_LIMIT else "No limit"
+                                                         for n in names],
+                  ["<b>Monthly price</b>"] + [("Free" if tiers[n]["price_month"] == 0 else f"${tiers[n]['price_month']}")
                                               for n in names],
                   ["<b>FX margin per conversion</b>"] + [f"{tiers[n]['fx_margin']:.1%}" for n in names]])
 
     ui.section("What you would pay in a typical month",
-               "The monthly price plus the FX margin on what you convert. No other fees.")
+               "The monthly price plus the FX margin on what you convert. Your bank's transfer charges are paid to the bank, as today.")
     with st.container(key="card_calc"):
         a, b = st.columns([1, 2])
         volume = a.number_input("Supplier payments per month (USD)", min_value=0, value=None, step=10_000,
                                 placeholder="e.g. 150,000", key="calc_volume")
         if volume:
-            rows = []
+            rows, fees = [], {}
             for n, t in tiers.items():
-                fee = volume * t["fx_margin"] + t["price_month"]
+                if volume > MONTHLY_LIMIT.get(n, float("inf")):
+                    rows.append({"label": n, "value": "—", "sub": f"Up to ${MONTHLY_LIMIT[n]:,} only"})
+                    continue
+                fees[n] = fee = volume * t["fx_margin"] + t["price_month"]
                 rows.append({"label": n, "value": f"${fee:,.0f}", "sub": f"{fee / volume:.2%} of volume"})
-            best = min(rows, key=lambda r: float(r["value"][1:].replace(",", "")))
-            best["highlight"] = True
+            best = min(fees, key=fees.get)
+            next(r for r in rows if r["label"] == best)["highlight"] = True
             with b:
                 ui.kpis(rows)
         else:
