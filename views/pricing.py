@@ -30,7 +30,7 @@ FEATURES = [
 MONTHLY_LIMIT = {"Starter": 10_000}  # USD converted per month; plans not listed have no limit
 TAGLINES = {
     "Starter": "See what you owe and convert when you choose.",
-    "Growth": "Protect every invoice without touching your cash buffer.",
+    "Growth": "Automated protection for every invoice, within the cash buffer you set.",
     "Pro": "For businesses paying suppliers every month.",
 }
 
@@ -38,7 +38,7 @@ TAGLINES = {
 def render() -> None:
     tiers = workspace.reference()["tiers"]
     ui.header("Pricing",
-              "A monthly plan for the planning tools, plus a clear FX margin on each conversion. "
+              "A monthly subscription for our protection services, plus a clear FX margin on each conversion. "
               "No onboarding fee, and you can start for free.")
 
     names = list(tiers)
