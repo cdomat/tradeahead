@@ -30,7 +30,7 @@ FEATURES = [
 MONTHLY_LIMIT = {"Starter": 10_000}  # USD converted per month; plans not listed have no limit
 TAGLINES = {
     "Starter": "See what you owe and convert when you choose.",
-    "Growth": "Automated protection for every invoice, within the cash buffer you set.",
+    "Growth": "Automated conversion for every invoice, within the cash buffer you set.",
     "Pro": "For businesses paying suppliers every month.",
 }
 
